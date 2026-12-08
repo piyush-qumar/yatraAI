@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Ladakh",
+    "region": "Ladakh (Union Territory)",
+    "terrain": "HIMALAYAN",
+    "bestMonths": ["June", "July", "August", "September"],
+    "activities": ["Pangong Lake visit", "Nubra Valley camel safari", "Monastery tours", "Motorbike trips over Khardung La"],
+    "averageCostPerDay": 3500,
+    "dos": ["Rest for 48 hours in Leh to acclimatise", "Carry an Inner Line Permit for Nubra and Pangong", "Carry cash, ATMs are scarce outside Leh"],
+    "donts": ["Do not rush to high passes on day one", "Do not litter near lakes", "Do not use single-use plastic"],
+    "safetyTips": ["Watch for symptoms of acute mountain sickness", "Roads close after heavy snowfall from November to April", "Mobile network is limited to postpaid connections in remote areas"],
+    "bookingGuide": ["Fly into Leh Kushok Bakula Rimpochee Airport", "Manali-Leh and Srinagar-Leh highways open only in summer"]
+  },
+  {
+    "name": "Spiti Valley",
+    "region": "Himachal Pradesh",
+    "terrain": "HIMALAYAN",
+    "bestMonths": ["May", "June", "July", "August", "September"],
+    "activities": ["Key Monastery visit", "Chandratal Lake trek", "Fossil hunting in Langza", "Stargazing"],
+    "averageCostPerDay": 2500,
+    "dos": ["Enter via Kinnaur for gradual acclimatisation", "Carry a full spare tyre and fuel", "Stay in local homestays"],
+    "donts": ["Do not drive the Kunzum Pass route after dark", "Do not touch monastery murals"],
+    "safetyTips": ["Landslides are common during monsoon on the Kinnaur road", "Kaza has the last reliable fuel station in the valley"],
+    "bookingGuide": ["Reach by road from Shimla via Kinnaur or from Manali via Kunzum Pass", "Book homestays in Kaza in advance during June"]
+  },
+  {
+    "name": "Rishikesh",
+    "region": "Uttarakhand",
+    "terrain": "HIMALAYAN",
+    "bestMonths": ["February", "March", "April", "May", "September", "October", "November"],
+    "activities": ["White water rafting on the Ganga", "Yoga retreats", "Ganga Aarti at Triveni Ghat", "Bungee jumping"],
+    "averageCostPerDay": 2000,
+    "dos": ["Attend the evening Ganga Aarti", "Book rafting with government-licensed operators", "Dress modestly near temples"],
+    "donts": ["Do not consume alcohol or meat, they are banned in the town", "Do not swim in the Ganga outside marked areas"],
+    "safetyTips": ["Rafting is suspended during monsoon from July to mid-September", "River currents are strong even near the ghats"],
+    "bookingGuide": ["Nearest airport is Jolly Grant Airport, Dehradun", "Haridwar railway station is 25 km away"]
+  },
+  {
+    "name": "Goa",
+    "region": "Goa",
+    "terrain": "COASTAL",
+    "bestMonths": ["November", "December", "January", "February"],
+    "activities": ["Beach hopping", "Old Goa churches", "Dudhsagar Falls trip", "Water sports at Baga and Calangute"],
+    "averageCostPerDay": 3000,
+    "dos": ["Rent a scooter with a valid driving licence", "Visit South Goa for quieter beaches", "Carry sunscreen"],
+    "donts": ["Do not drink alcohol on beaches, it is fined", "Do not swim where red flags are posted", "Do not ride without a helmet"],
+    "safetyTips": ["Sea is rough during monsoon from June to September", "Lifeguards patrol only the main beaches"],
+    "bookingGuide": ["Fly into Dabolim or Manohar International Airport (Mopa)", "Madgaon and Thivim are the main railway stations"]
+  },
+  {
+    "name": "Havelock Island",
+    "region": "Andaman and Nicobar Islands",
+    "terrain": "COASTAL",
+    "bestMonths": ["October", "November", "December", "January", "February", "March", "April", "May"],
+    "activities": ["Scuba diving", "Radhanagar Beach", "Snorkelling at Elephant Beach", "Kayaking in mangroves"],
+    "averageCostPerDay": 4500,
+    "dos": ["Book ferries from Port Blair in advance", "Get a PADI-certified operator for diving", "Carry cash as card acceptance is limited"],
+    "donts": ["Do not touch or collect coral", "Do not swim after sunset", "Do not carry plastic onto the beaches"],
+    "safetyTips": ["Watch for saltwater crocodile warning signs", "Ferries may be cancelled in rough weather"],
+    "bookingGuide": ["Fly to Port Blair, then take a government or private ferry", "The island is officially named Swaraj Dweep"]
+  },
+  {
+    "name": "Jaisalmer",
+    "region": "Rajasthan",
+    "terrain": "DESERT",
+    "bestMonths": ["October", "November", "December", "January", "February", "March"],
+    "activities": ["Jaisalmer Fort", "Camel safari at Sam Sand Dunes", "Desert camping", "Patwon ki Haveli"],
+    "averageCostPerDay": 2500,
+    "dos": ["Carry warm clothes, desert nights are cold in winter", "Stay hydrated", "Visit the dunes at sunset"],
+    "donts": ["Do not book unregistered desert camps", "Do not visit in May and June, temperatures exceed 45°C"],
+    "safetyTips": ["Use sun protection during the day", "Agree camel safari prices upfront"],
+    "bookingGuide": ["Jaisalmer railway station has trains from Delhi and Jodhpur", "Jaisalmer airport has limited seasonal flights"]
+  },
+  {
+    "name": "Munnar",
+    "region": "Kerala",
+    "terrain": "FOREST",
+    "bestMonths": ["September", "October", "November", "December", "January", "February", "March"],
+    "activities": ["Tea plantation tours", "Eravikulam National Park", "Trekking to Anamudi viewpoint", "Mattupetty Dam"],
+    "averageCostPerDay": 2500,
+    "dos": ["Visit the Tea Museum", "Carry light woollens", "Book Eravikulam tickets online"],
+    "donts": ["Do not feed the Nilgiri tahr", "Do not pluck tea leaves on estates"],
+    "safetyTips": ["Hairpin roads get foggy, avoid night driving", "Heavy monsoon rain causes landslides from June to August", "Eravikulam closes in February and March for the tahr calving season"],
+    "bookingGuide": ["Nearest airport is Cochin International Airport, about 110 km away", "Aluva is the nearest major railway station"]
+  },
+  {
+    "name": "Jim Corbett National Park",
+    "region": "Uttarakhand",
+    "terrain": "FOREST",
+    "bestMonths": ["November", "December", "January", "February", "March", "April", "May", "June"],
+    "activities": ["Jeep safari in Dhikala and Bijrani zones", "Bird watching", "Corbett Museum", "Garjia Temple"],
+    "averageCostPerDay": 4000,
+    "dos": ["Book safari permits online well ahead", "Wear earthy coloured clothing", "Carry your ID for permit checks"],
+    "donts": ["Do not get off the safari vehicle", "Do not play music or make noise inside the park", "Do not feed animals"],
+    "safetyTips": ["Dhikala zone is closed during monsoon from mid-June to mid-November", "Stay inside designated forest rest houses after dark"],
+    "bookingGuide": ["Ramnagar is the nearest railway station", "Safari permits are sold on the official Corbett booking portal"]
+  },
+  {
+    "name": "Varanasi",
+    "region": "Uttar Pradesh",
+    "terrain": "PLAINS",
+    "bestMonths": ["October", "November", "December", "January", "February", "March"],
+    "activities": ["Evening Ganga Aarti at Dashashwamedh Ghat", "Sunrise boat ride", "Kashi Vishwanath Temple", "Sarnath day trip"],
+    "averageCostPerDay": 1800,
+    "dos": ["Take a sunrise boat ride on the Ganga", "Respect cremation rituals at Manikarnika Ghat", "Remove footwear at temples"],
+    "donts": ["Do not photograph cremations", "Do not carry phones or bags into Kashi Vishwanath Temple"],
+    "safetyTips": ["Narrow lanes are crowded, keep valuables secure", "Ghats can flood during monsoon"],
+    "bookingGuide": ["Fly into Lal Bahadur Shastri Airport", "Varanasi Junction and Banaras stations connect to major cities"]
+  },
+  {
+    "name": "Hampi",
+    "region": "Karnataka",
+    "terrain": "PLAINS",
+    "bestMonths": ["October", "November", "December", "January", "February"],
+    "activities": ["Virupaksha Temple", "Vittala Temple stone chariot", "Coracle ride on the Tungabhadra", "Bouldering"],
+    "averageCostPerDay": 1500,
+    "dos": ["Rent a bicycle to explore the ruins", "Start early to avoid the afternoon heat", "Hire an ASI-approved guide"],
+    "donts": ["Do not climb on protected monuments", "Do not swim in the Tungabhadra"],
+    "safetyTips": ["Summer temperatures from April to June can exceed 40°C", "Carry water, shops are sparse among the ruins"],
+    "bookingGuide": ["Hosapete Junction is the nearest railway station, 13 km away", "Nearest airport is Jindal Vijaynagar Airport"]
+  }
+]

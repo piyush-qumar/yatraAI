@@ -1,14 +1,23 @@
+import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import DestinationList from './pages/DestinationList';
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import AIAssistant from "./pages/AIAssistant";
+import AIAssistant from './pages/AIAssistant';
 
 function App() {
   return (
-       <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<DestinationList />} />
-        <Route path="/ai" element={<AIAssistant />} />
-      </Routes>
+    <BrowserRouter>
+      <header className="nav">
+        <span className="brand">Yatra<span>AI</span></span>
+        <nav>
+          <NavLink to="/" end>Destinations</NavLink>
+          <NavLink to="/ai">Ask AI</NavLink>
+        </nav>
+      </header>
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<DestinationList />} />
+          <Route path="/ai" element={<AIAssistant />} />
+        </Routes>
+      </main>
     </BrowserRouter>
   );
 }

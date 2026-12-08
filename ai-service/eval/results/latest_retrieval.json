@@ -1,0 +1,537 @@
+{
+  "summary": {
+    "destinations": 10,
+    "questions": 33,
+    "cutoff": 0.75,
+    "retrieval_hit_at_1": 0.9230769230769231,
+    "retrieval_hit_at_3": 0.9615384615384616,
+    "mrr": 0.9423076923076923,
+    "answerable_kept_by_cutoff": 1.0,
+    "off_topic_blocked_by_cutoff": 0.7142857142857143,
+    "median_top_distance_answerable": 0.5074037313461304,
+    "median_top_distance_off_topic": 0.8248949646949768
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.4,
+      "answerable_kept": 0.047619047619047616,
+      "off_topic_blocked": 1.0
+    },
+    {
+      "threshold": 0.45,
+      "answerable_kept": 0.14285714285714285,
+      "off_topic_blocked": 1.0
+    },
+    {
+      "threshold": 0.5,
+      "answerable_kept": 0.47619047619047616,
+      "off_topic_blocked": 1.0
+    },
+    {
+      "threshold": 0.55,
+      "answerable_kept": 0.6190476190476191,
+      "off_topic_blocked": 0.8571428571428571
+    },
+    {
+      "threshold": 0.6,
+      "answerable_kept": 0.7142857142857143,
+      "off_topic_blocked": 0.8571428571428571
+    },
+    {
+      "threshold": 0.65,
+      "answerable_kept": 0.7142857142857143,
+      "off_topic_blocked": 0.8571428571428571
+    },
+    {
+      "threshold": 0.7,
+      "answerable_kept": 0.9047619047619048,
+      "off_topic_blocked": 0.8571428571428571
+    },
+    {
+      "threshold": 0.75,
+      "answerable_kept": 1.0,
+      "off_topic_blocked": 0.7142857142857143
+    },
+    {
+      "threshold": 0.8,
+      "answerable_kept": 1.0,
+      "off_topic_blocked": 0.7142857142857143
+    },
+    {
+      "threshold": 0.85,
+      "answerable_kept": 1.0,
+      "off_topic_blocked": 0.42857142857142855
+    },
+    {
+      "threshold": 0.9,
+      "answerable_kept": 1.0,
+      "off_topic_blocked": 0.42857142857142855
+    },
+    {
+      "threshold": 0.95,
+      "answerable_kept": 1.0,
+      "off_topic_blocked": 0.14285714285714285
+    },
+    {
+      "threshold": 1.0,
+      "answerable_kept": 1.0,
+      "off_topic_blocked": 0.0
+    }
+  ],
+  "retrieval": [
+    {
+      "q": "When is the best time to visit Ladakh?",
+      "type": "answerable",
+      "dest": "Ladakh",
+      "expect": [
+        "June",
+        "September"
+      ],
+      "retrieved": [
+        "Ladakh",
+        "Rishikesh",
+        "Spiti Valley"
+      ],
+      "top_distance": 0.45390987396240234,
+      "rank": 1
+    },
+    {
+      "q": "How many days should I rest in Leh before going to high passes?",
+      "type": "answerable",
+      "dest": "Ladakh",
+      "expect": [
+        "48"
+      ],
+      "retrieved": [
+        "Ladakh",
+        "Rishikesh",
+        "Spiti Valley"
+      ],
+      "top_distance": 0.6806014776229858,
+      "rank": 1
+    },
+    {
+      "q": "Do I need a permit for Pangong Lake?",
+      "type": "answerable",
+      "dest": "Ladakh",
+      "expect": [
+        "Inner Line Permit"
+      ],
+      "retrieved": [
+        "Havelock Island",
+        "Ladakh",
+        "Jim Corbett National Park"
+      ],
+      "top_distance": 0.704964816570282,
+      "rank": 2
+    },
+    {
+      "q": "Which route into Spiti helps with acclimatisation?",
+      "type": "answerable",
+      "dest": "Spiti Valley",
+      "expect": [
+        "Kinnaur"
+      ],
+      "retrieved": [
+        "Spiti Valley",
+        "Ladakh",
+        "Varanasi"
+      ],
+      "top_distance": 0.5895376205444336,
+      "rank": 1
+    },
+    {
+      "q": "Where is the last fuel station in Spiti?",
+      "type": "answerable",
+      "dest": "Spiti Valley",
+      "expect": [
+        "Kaza"
+      ],
+      "retrieved": [
+        "Spiti Valley",
+        "Hampi",
+        "Varanasi"
+      ],
+      "top_distance": 0.704300582408905,
+      "rank": 1
+    },
+    {
+      "q": "Can I go river rafting in Rishikesh in August?",
+      "type": "answerable",
+      "dest": "Rishikesh",
+      "expect": [
+        "monsoon"
+      ],
+      "retrieved": [
+        "Rishikesh",
+        "Spiti Valley",
+        "Ladakh"
+      ],
+      "top_distance": 0.476437509059906,
+      "rank": 1
+    },
+    {
+      "q": "Is alcohol allowed in Rishikesh?",
+      "type": "answerable",
+      "dest": "Rishikesh",
+      "expect": [
+        "banned"
+      ],
+      "retrieved": [
+        "Rishikesh",
+        "Ladakh",
+        "Munnar"
+      ],
+      "top_distance": 0.6865665316581726,
+      "rank": 1
+    },
+    {
+      "q": "Can I drink alcohol on the beach in Goa?",
+      "type": "answerable",
+      "dest": "Goa",
+      "expect": [
+        "fine"
+      ],
+      "retrieved": [
+        "Goa",
+        "Havelock Island",
+        "Varanasi"
+      ],
+      "top_distance": 0.5074037313461304,
+      "rank": 1
+    },
+    {
+      "q": "Which airports serve Goa?",
+      "type": "answerable",
+      "dest": "Goa",
+      "expect": [
+        "Dabolim"
+      ],
+      "retrieved": [
+        "Goa",
+        "Varanasi",
+        "Jaisalmer"
+      ],
+      "top_distance": 0.4252684712409973,
+      "rank": 1
+    },
+    {
+      "q": "How do I get to Havelock Island?",
+      "type": "answerable",
+      "dest": "Havelock Island",
+      "expect": [
+        "ferry"
+      ],
+      "retrieved": [
+        "Havelock Island",
+        "Ladakh",
+        "Hampi"
+      ],
+      "top_distance": 0.5117191076278687,
+      "rank": 1
+    },
+    {
+      "q": "What is the official name of Havelock Island?",
+      "type": "answerable",
+      "dest": "Havelock Island",
+      "expect": [
+        "Swaraj Dweep"
+      ],
+      "retrieved": [
+        "Havelock Island",
+        "Ladakh",
+        "Hampi"
+      ],
+      "top_distance": 0.5391879081726074,
+      "rank": 1
+    },
+    {
+      "q": "Where can I do a camel safari in Jaisalmer?",
+      "type": "answerable",
+      "dest": "Jaisalmer",
+      "expect": [
+        "Sam"
+      ],
+      "retrieved": [
+        "Jaisalmer",
+        "Jim Corbett National Park",
+        "Havelock Island"
+      ],
+      "top_distance": 0.4507051110267639,
+      "rank": 1
+    },
+    {
+      "q": "Why should I avoid Jaisalmer in June?",
+      "type": "answerable",
+      "dest": "Jaisalmer",
+      "expect": [
+        "45"
+      ],
+      "retrieved": [
+        "Jaisalmer",
+        "Varanasi",
+        "Rishikesh"
+      ],
+      "top_distance": 0.45291978120803833,
+      "rank": 1
+    },
+    {
+      "q": "When is Eravikulam National Park closed?",
+      "type": "answerable",
+      "dest": "Munnar",
+      "expect": [
+        "February",
+        "March"
+      ],
+      "retrieved": [
+        "Jim Corbett National Park",
+        "Hampi",
+        "Rishikesh"
+      ],
+      "top_distance": 0.6596529483795166,
+      "rank": null
+    },
+    {
+      "q": "Which is the nearest airport to Munnar?",
+      "type": "answerable",
+      "dest": "Munnar",
+      "expect": [
+        "Cochin"
+      ],
+      "retrieved": [
+        "Munnar",
+        "Rishikesh",
+        "Hampi"
+      ],
+      "top_distance": 0.4675278067588806,
+      "rank": 1
+    },
+    {
+      "q": "Is the Dhikala zone of Corbett open in monsoon?",
+      "type": "answerable",
+      "dest": "Jim Corbett National Park",
+      "expect": [
+        "closed"
+      ],
+      "retrieved": [
+        "Jim Corbett National Park",
+        "Ladakh",
+        "Spiti Valley"
+      ],
+      "top_distance": 0.36946558952331543,
+      "rank": 1
+    },
+    {
+      "q": "What colour clothes should I wear on a Corbett safari?",
+      "type": "answerable",
+      "dest": "Jim Corbett National Park",
+      "expect": [
+        "earthy"
+      ],
+      "retrieved": [
+        "Jim Corbett National Park",
+        "Havelock Island",
+        "Goa"
+      ],
+      "top_distance": 0.5575577616691589,
+      "rank": 1
+    },
+    {
+      "q": "Can I take photos of cremations in Varanasi?",
+      "type": "answerable",
+      "dest": "Varanasi",
+      "expect": [
+        "not"
+      ],
+      "retrieved": [
+        "Varanasi",
+        "Spiti Valley",
+        "Havelock Island"
+      ],
+      "top_distance": 0.6742156147956848,
+      "rank": 1
+    },
+    {
+      "q": "Where is the evening Ganga Aarti in Varanasi?",
+      "type": "answerable",
+      "dest": "Varanasi",
+      "expect": [
+        "Dashashwamedh"
+      ],
+      "retrieved": [
+        "Varanasi",
+        "Rishikesh",
+        "Spiti Valley"
+      ],
+      "top_distance": 0.4082629680633545,
+      "rank": 1
+    },
+    {
+      "q": "How do I get around the ruins in Hampi?",
+      "type": "answerable",
+      "dest": "Hampi",
+      "expect": [
+        "bicycle"
+      ],
+      "retrieved": [
+        "Hampi",
+        "Spiti Valley",
+        "Rishikesh"
+      ],
+      "top_distance": 0.47003406286239624,
+      "rank": 1
+    },
+    {
+      "q": "What is the nearest railway station to Hampi?",
+      "type": "answerable",
+      "dest": "Hampi",
+      "expect": [
+        "Hosapete"
+      ],
+      "retrieved": [
+        "Hampi",
+        "Rishikesh",
+        "Ladakh"
+      ],
+      "top_distance": 0.48441988229751587,
+      "rank": 1
+    },
+    {
+      "q": "What is the price of a 5-star hotel in Goa?",
+      "type": "unanswerable",
+      "dest": "Goa",
+      "retrieved": [
+        "Goa",
+        "Varanasi",
+        "Jaisalmer"
+      ],
+      "top_distance": 0.5302671790122986,
+      "rank": 1
+    },
+    {
+      "q": "Which restaurant in Leh serves the best momos?",
+      "type": "unanswerable",
+      "dest": "Ladakh",
+      "retrieved": [
+        "Ladakh",
+        "Varanasi",
+        "Spiti Valley"
+      ],
+      "top_distance": 0.6782150864601135,
+      "rank": 1
+    },
+    {
+      "q": "What is the population of Jaisalmer?",
+      "type": "unanswerable",
+      "dest": "Jaisalmer",
+      "retrieved": [
+        "Jaisalmer",
+        "Rishikesh",
+        "Varanasi"
+      ],
+      "top_distance": 0.46882009506225586,
+      "rank": 1
+    },
+    {
+      "q": "Who built the Virupaksha Temple in Hampi?",
+      "type": "unanswerable",
+      "dest": "Hampi",
+      "retrieved": [
+        "Hampi",
+        "Varanasi",
+        "Rishikesh"
+      ],
+      "top_distance": 0.5827651023864746,
+      "rank": 1
+    },
+    {
+      "q": "What is the train fare from Delhi to Varanasi?",
+      "type": "unanswerable",
+      "dest": "Varanasi",
+      "retrieved": [
+        "Varanasi",
+        "Rishikesh",
+        "Spiti Valley"
+      ],
+      "top_distance": 0.4752078652381897,
+      "rank": 1
+    },
+    {
+      "q": "What is the visa process for Japan?",
+      "type": "off_topic",
+      "retrieved": [
+        "Hampi",
+        "Varanasi",
+        "Rishikesh"
+      ],
+      "top_distance": 0.8014464378356934,
+      "rank": null
+    },
+    {
+      "q": "How do I file my income tax return?",
+      "type": "off_topic",
+      "retrieved": [
+        "Spiti Valley",
+        "Munnar",
+        "Hampi"
+      ],
+      "top_distance": 0.9007178544998169,
+      "rank": null
+    },
+    {
+      "q": "Best beaches in Bali?",
+      "type": "off_topic",
+      "retrieved": [
+        "Havelock Island",
+        "Goa",
+        "Spiti Valley"
+      ],
+      "top_distance": 0.5122885704040527,
+      "rank": null
+    },
+    {
+      "q": "Write me a Python function to reverse a list",
+      "type": "off_topic",
+      "retrieved": [
+        "Havelock Island",
+        "Spiti Valley",
+        "Varanasi"
+      ],
+      "top_distance": 0.9581565260887146,
+      "rank": null
+    },
+    {
+      "q": "Who won the cricket world cup in 2011?",
+      "type": "off_topic",
+      "retrieved": [
+        "Munnar",
+        "Rishikesh",
+        "Jim Corbett National Park"
+      ],
+      "top_distance": 0.8248949646949768,
+      "rank": null
+    },
+    {
+      "q": "What is the capital of France?",
+      "type": "off_topic",
+      "retrieved": [
+        "Munnar",
+        "Hampi",
+        "Ladakh"
+      ],
+      "top_distance": 0.9069564342498779,
+      "rank": null
+    },
+    {
+      "q": "Recommend a good laptop under 50000 rupees",
+      "type": "off_topic",
+      "retrieved": [
+        "Spiti Valley",
+        "Ladakh",
+        "Jaisalmer"
+      ],
+      "top_distance": 0.7095531225204468,
+      "rank": null
+    }
+  ]
+}

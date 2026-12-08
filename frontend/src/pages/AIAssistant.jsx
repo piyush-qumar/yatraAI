@@ -1,53 +1,79 @@
 import { useState } from 'react';
-import axios from 'axios';
+import { askAssistant } from '../services/api';
+
+const EXAMPLES = [
+    'When is the best time to visit Ladakh?',
+    'What should I avoid doing in Varanasi?',
+    'Is rafting possible in Rishikesh in August?',
+    'What is the visa process for Japan?',
+];
 
 const AIAssistant = () => {
     const [question, setQuestion] = useState('');
-    const [answer, setAnswer] = useState('');
+    const [history, setHistory] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    const askQuestion = async () => {
+    const ask = async (text) => {
+        const q = (text ?? question).trim();
+        if (!q || loading) return;
+        setQuestion('');
         setLoading(true);
-        setAnswer('');
         try {
-            const res = await axios.post("http://localhost:8000/api/ask", {
-                question,
-            });
-            setAnswer(res.data.answer.content || res.data.answer);
+            const result = await askAssistant(q);
+            setHistory((h) => [{ question: q, ...result }, ...h]);
         } catch (error) {
-            setAnswer('Error fetching answer. Please try again.');
+            const message = error.response?.data?.error || 'Could not reach the assistant. Please try again.';
+            setHistory((h) => [{ question: q, answer: message, error: true }, ...h]);
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <div style={{ padding: "20px" }}>
-            <h2>Ask about a destination</h2>
-
-            <textarea
-                rows="3"
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                placeholder="e.g. Is Ladakh safe in June?"
-                style={{ width: "100%" }}
-            />
-
-            <button onClick={askQuestion} disabled={loading || !question}>
-                {loading ? "Thinking..." : "Ask"}
-            </button>
-
-            {answer && (
-                <div style={{ marginTop: "20px" }}>
-                    <strong>Answer:</strong>
-                    <p>{answer}</p>
-                </div>
-            )}
-            <p style={{ fontSize: "12px", color: "#666" }}>
-                Answers are generated using stored destination data.
-                If information is unavailable, the system will explicitly say so.
+        <section className="assistant">
+            <h1>Ask YatraAI</h1>
+            <p className="muted lead">
+                Answers come only from our destination data. If the data doesn&apos;t say, the assistant says so
+                instead of guessing.
             </p>
-        </div>
+
+            <form className="ask" onSubmit={(e) => { e.preventDefault(); ask(); }}>
+                <input
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
+                    placeholder="e.g. Is Ladakh safe in June?"
+                    maxLength={500}
+                />
+                <button type="submit" disabled={loading || question.trim().length < 3}>
+                    {loading ? 'Thinking…' : 'Ask'}
+                </button>
+            </form>
+
+            <div className="chips">
+                {EXAMPLES.map((ex) => (
+                    <button key={ex} className="chip" onClick={() => ask(ex)} disabled={loading}>{ex}</button>
+                ))}
+            </div>
+
+            <div className="answers">
+                {history.map((item, i) => (
+                    <article key={history.length - i} className="card answer">
+                        <p className="q">{item.question}</p>
+                        <p>{item.answer}</p>
+                        {!item.error && (
+                            <div className="meta">
+                                <span className={item.grounded ? 'badge ok' : 'badge warn'}>
+                                    {item.grounded ? 'Grounded in data' : 'Not in knowledge base'}
+                                </span>
+                                {item.sources?.length > 0 && (
+                                    <span className="muted">Sources: {item.sources.join(', ')}</span>
+                                )}
+                            </div>
+                        )}
+                    </article>
+                ))}
+            </div>
+        </section>
     );
 };
 

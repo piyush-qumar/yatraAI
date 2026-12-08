@@ -1,0 +1,69 @@
+# Sized to fit a small Colima VM (colima start --cpu 2 --memory 4).
+# Ollama runs natively on the host so it can use the Mac GPU (Metal); inside Docker it
+# would be CPU-only and need its own multi-GB memory allowance.
+
+services:
+  mongo:
+    image: mongo:7
+    # WiredTiger defaults to ~50% of VM RAM for its cache; 256 MB is plenty here.
+    command: ["--wiredTigerCacheSizeGB", "0.25", "--quiet"]
+    volumes:
+      - mongo-data:/data/db
+    # Not published: only the backend needs it, and a native MongoDB may already own 27017.
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai-service:
+    build: ./ai-service
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      CORS_ORIGINS: http://localhost:5173
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - chroma-data:/data/chroma
+    ports:
+      - "8000:8000"
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  backend:
+    build: ./backend
+    environment:
+      PORT: 9090
+      MONGO_URI: mongodb://mongo:27017/yatra_ai
+      AI_SERVICE_URL: http://ai-service:8000
+      CORS_ORIGINS: http://localhost:5173
+    depends_on:
+      mongo:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    ports:
+      - "9090:9090"
+    mem_limit: 256m
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:9090/api
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    mem_limit: 64m
+
+volumes:
+  mongo-data:
+  chroma-data:
