@@ -1,5 +1,7 @@
 # YatraAI
 
+[![CI](https://github.com/piyush-qumar/yatraAI/actions/workflows/ci.yml/badge.svg)](https://github.com/piyush-qumar/yatraAI/actions/workflows/ci.yml)
+
 A travel assistant for India that **answers only from curated data and says "I don't know" instead of making things up**. It is built as three services: a Node/Express API that owns the data, a Python AI service that runs retrieval-augmented generation (RAG) with a local LLM, and a React frontend.
 
 ```mermaid
