@@ -3,6 +3,7 @@ import logging
 from fastapi import APIRouter, HTTPException
 
 from app.chains.summary_chain import llm, summary_chain
+from app.prompts.ask_prompt import REFUSAL, build_ask_prompt, is_refusal
 from app.schemas.destination import (
     AISummaryResponse,
     AskRequest,
@@ -16,7 +17,6 @@ logger = logging.getLogger("yatra.ai")
 
 router = APIRouter()
 
-REFUSAL = "I don't have enough information."
 
 
 @router.post("/generate-summary", response_model=AISummaryResponse, tags=["AI"])
@@ -64,26 +64,10 @@ def ask_question(payload: AskRequest):
         logger.info("ANSWER TYPE: REFUSAL (no documents)")
         return {"answer": REFUSAL, "grounded": False, "sources": []}
 
-    context = "\n".join(documents)
-    prompt = f"""
-You are a factual travel assistant.
-
-Rules:
-- Answer ONLY using the provided context.
-- Do NOT add general knowledge.
-- Do NOT infer anything.
-- If the context does not explicitly answer the question, reply with exactly:
-  "{REFUSAL}"
-
-Context:
-{context}
-
-Question:
-{query}
-"""
+    prompt = build_ask_prompt("\n".join(documents), query)
     answer_text = llm.invoke(prompt).content.strip()
 
-    if not answer_text or "don't have enough information" in answer_text.lower():
+    if is_refusal(answer_text):
         logger.info("ANSWER TYPE: REFUSAL")
         return {"answer": REFUSAL, "grounded": False, "sources": []}
 

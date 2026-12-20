@@ -1,0 +1,16 @@
+# Everything that changes between environments lives here, not in the images.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: yatra-config
+  namespace: yatra
+data:
+  # Ollama runs on the host so it can use the Mac GPU; start it with OLLAMA_HOST=0.0.0.0.
+  OLLAMA_BASE_URL: http://host.minikube.internal:11434
+  OLLAMA_MODEL: llama3.2:3b
+  RAG_MAX_DISTANCE: "0.75"
+  CHROMA_PATH: /data/chroma
+  # One name for each Service, used everywhere (a mismatch here once crash-looped node-api).
+  AI_SERVICE_URL: http://ai-service:8000
+  CORS_ORIGINS: http://localhost:5173
+  PORT: "9090"

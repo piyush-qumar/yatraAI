@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { askAssistant } from '../services/api';
+import { askAssistant, FEEDBACK_URL, sendFeedback } from '../services/api';
 
 const EXAMPLES = [
     'When is the best time to visit Ladakh?',
@@ -12,6 +12,16 @@ const AIAssistant = () => {
     const [question, setQuestion] = useState('');
     const [history, setHistory] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [votes, setVotes] = useState({});
+
+    const vote = async (key, item, value) => {
+        setVotes((v) => ({ ...v, [key]: value }));
+        try {
+            await sendFeedback({ ...item, vote: value });
+        } catch {
+            setVotes((v) => ({ ...v, [key]: 'failed' }));
+        }
+    };
 
     const ask = async (text) => {
         const q = (text ?? question).trim();
@@ -56,8 +66,10 @@ const AIAssistant = () => {
             </div>
 
             <div className="answers">
-                {history.map((item, i) => (
-                    <article key={history.length - i} className="card answer">
+                {history.map((item, i) => {
+                    const key = history.length - i;
+                    return (
+                    <article key={key} className="card answer">
                         <p className="q">{item.question}</p>
                         <p>{item.answer}</p>
                         {!item.error && (
@@ -68,10 +80,25 @@ const AIAssistant = () => {
                                 {item.sources?.length > 0 && (
                                     <span className="muted">Sources: {item.sources.join(', ')}</span>
                                 )}
+                                {FEEDBACK_URL && (
+                                    <span className="feedback">
+                                        {votes[key] === 'failed' ? (
+                                            <span className="muted">Feedback not sent</span>
+                                        ) : votes[key] ? (
+                                            <span className="muted">Thanks</span>
+                                        ) : (
+                                            <>
+                                                <button className="chip" aria-label="Helpful" onClick={() => vote(key, item, 'up')}>👍</button>
+                                                <button className="chip" aria-label="Not helpful" onClick={() => vote(key, item, 'down')}>👎</button>
+                                            </>
+                                        )}
+                                    </span>
+                                )}
                             </div>
                         )}
                     </article>
-                ))}
+                    );
+                })}
             </div>
         </section>
     );

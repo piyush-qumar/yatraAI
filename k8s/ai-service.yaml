@@ -1,0 +1,71 @@
+# One replica: the model (on the host) is the bottleneck, not this pod.
+# Chroma's files sit on a PVC; without it every restart emptied the vector store.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: chroma-data
+  namespace: yatra
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-service
+  namespace: yatra
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate          # the Chroma volume is ReadWriteOnce
+  selector:
+    matchLabels: {app: ai-service}
+  template:
+    metadata:
+      labels: {app: ai-service}
+    spec:
+      containers:
+        - name: ai-service
+          image: yatra-ai-service:local
+          imagePullPolicy: Never    # built locally and loaded with `minikube image load`
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: yatra-config
+          # Startup loads the embedding model and Chroma; give it up to 2 minutes
+          # before liveness may restart it.
+          startupProbe:
+            httpGet: {path: /api/health, port: 8000}
+            periodSeconds: 5
+            failureThreshold: 24
+          # No traffic until it answers, so node-api never gets a 502 from a cold pod.
+          readinessProbe:
+            httpGet: {path: /api/health, port: 8000}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /api/health, port: 8000}
+            periodSeconds: 20
+            failureThreshold: 3
+          resources:
+            requests: {memory: 768Mi, cpu: 250m}
+            limits: {memory: 1536Mi}
+          volumeMounts:
+            - name: chroma
+              mountPath: /data/chroma
+      volumes:
+        - name: chroma
+          persistentVolumeClaim:
+            claimName: chroma-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-service
+  namespace: yatra
+spec:
+  selector: {app: ai-service}
+  ports:
+    - port: 8000

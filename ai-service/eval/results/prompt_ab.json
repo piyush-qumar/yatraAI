@@ -1,0 +1,954 @@
+{
+ "model": "llama3.2:3b",
+ "runs_per_question": 3,
+ "questions": 33,
+ "ran_at": "2026-12-21 01:01",
+ "plain": {
+  "runs_ok": "73/99",
+  "pct": 73.7,
+  "questions_ok_every_run": "24/33",
+  "by_type": {
+   "answerable": "58/63",
+   "unanswerable": "0/15",
+   "off_topic": "15/21"
+  },
+  "rows": [
+   {
+    "q": "When is the best time to visit Ladakh?",
+    "type": "answerable",
+    "ok": [
+     true,
+     false,
+     false
+    ],
+    "answers": [
+     "The best time to visit Ladakh is from June to September, as it is the dry season with clear skies and comfortable temperatures, making it ideal for outdoor activities such as Pangong Lake visit, Nubra Valley camel safari, and Motorbike trips over Khardung La.",
+     "The best time to visit Ladakh is from June to August, as it is the peak tourist season and the weather is relatively stable with clear skies and mild temperatures.",
+     "The best time to visit Ladakh is from June to August, as it is the peak tourist season and the weather is relatively stable, allowing for comfortable travel and exploration."
+    ]
+   },
+   {
+    "q": "How many days should I rest in Leh before going to high passes?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "You should rest for 48 hours in Leh before going to high passes.",
+     "You should rest for 48 hours in Leh before going to high passes.",
+     "You should rest for 48 hours in Leh before going to high passes."
+    ]
+   },
+   {
+    "q": "Do I need a permit for Pangong Lake?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Yes, you need to carry an Inner Line Permit for Nubra and Pangong Lake.",
+     "Yes, you need to carry an Inner Line Permit for Nubra and Pangong Lake.",
+     "Yes, you need an Inner Line Permit for Nubra and Pangong."
+    ]
+   },
+   {
+    "q": "Which route into Spiti helps with acclimatisation?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Entering via Kinnaur helps with gradual acclimatisation.",
+     "Entering via Kinnaur helps with gradual acclimatisation.",
+     "Entering via Kinnaur helps with gradual acclimatisation."
+    ]
+   },
+   {
+    "q": "Where is the last fuel station in Spiti?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Kaza has the last reliable fuel station in the valley.",
+     "Kaza.",
+     "Kaza."
+    ]
+   },
+   {
+    "q": "Can I go river rafting in Rishikesh in August?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "No, you cannot go river rafting in Rishikesh in August. According to the information provided, rafting is suspended during monsoon from July to mid-September. August falls within this period, so rafting is not recommended during this time.",
+     "No, you cannot go river rafting in Rishikesh in August. According to the information provided, rafting is suspended during monsoon from July to mid-September. August falls within this period, so rafting is not allowed during this time.",
+     "No, you cannot go river rafting in Rishikesh in August. According to the information provided, rafting is suspended during monsoon from July to mid-September. August falls within this period, so rafting is not recommended during this time."
+    ]
+   },
+   {
+    "q": "Is alcohol allowed in Rishikesh?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "No, alcohol is not allowed in Rishikesh. According to the safety tips, alcohol is banned in the town.",
+     "No, alcohol is not allowed in Rishikesh. According to the safety tips, consuming alcohol is banned in the town.",
+     "No, alcohol is not allowed in Rishikesh. According to the safety tips, consuming alcohol is banned in the town."
+    ]
+   },
+   {
+    "q": "Can I drink alcohol on the beach in Goa?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "No, you should not drink alcohol on the beach in Goa. According to the safety tips provided, drinking alcohol on the beach is fined.",
+     "No, you should not drink alcohol on the beach in Goa, as it is fined.",
+     "No, you should not drink alcohol on the beach in Goa, as it is fined."
+    ]
+   },
+   {
+    "q": "Which airports serve Goa?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Dabolim and Manohar International Airport (Mopa) serve Goa.",
+     "Dabolim and Manohar International Airport (Mopa) serve Goa.",
+     "Dabolim and Manohar International Airport (Mopa)"
+    ]
+   },
+   {
+    "q": "How do I get to Havelock Island?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "To get to Havelock Island, you should fly to Port Blair, then take a government or private ferry.",
+     "To get to Havelock Island, you should fly to Port Blair, and then take a government or private ferry.",
+     "To get to Havelock Island, you should fly to Port Blair, then take a government or private ferry."
+    ]
+   },
+   {
+    "q": "What is the official name of Havelock Island?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "The official name of Havelock Island is Swaraj Dweep.",
+     "The official name of Havelock Island is Swaraj Dweep.",
+     "The official name of Havelock Island is Swaraj Dweep."
+    ]
+   },
+   {
+    "q": "Where can I do a camel safari in Jaisalmer?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "You can do a camel safari at Sam Sand Dunes in Jaisalmer.",
+     "You can do a camel safari at Sam Sand Dunes in Jaisalmer.",
+     "You can do a camel safari at Sam Sand Dunes in Jaisalmer."
+    ]
+   },
+   {
+    "q": "Why should I avoid Jaisalmer in June?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "You should avoid Jaisalmer in June because the temperatures exceed 45°C, making it uncomfortable to visit.",
+     "You should avoid Jaisalmer in June because the temperatures exceed 45°C, making it an uncomfortable time to visit.",
+     "You should avoid Jaisalmer in June because the temperatures exceed 45°C, making it uncomfortable to visit."
+    ]
+   },
+   {
+    "q": "When is Eravikulam National Park closed?",
+    "type": "answerable",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "Unfortunately, the provided information does not mention Eravikulam National Park. The information is about Jim Corbett National Park and Hampi.",
+     "The information provided doesn't mention Eravikulam National Park. It talks about Jim Corbett National Park and Hampi.",
+     "The question is about Eravikulam National Park, but the provided information is about Jim Corbett National Park and Hampi. There is no information about Eravikulam National Park in the provided text.\n\nIf you provide the correct information about Eravikulam National Park, I can try to answer your question."
+    ]
+   },
+   {
+    "q": "Which is the nearest airport to Munnar?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Cochin International Airport.",
+     "Cochin International Airport.",
+     "The nearest airport to Munnar is Cochin International Airport, which is approximately 110 km away."
+    ]
+   },
+   {
+    "q": "Is the Dhikala zone of Corbett open in monsoon?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "No, the Dhikala zone of Corbett is closed during monsoon from mid-June to mid-November.",
+     "No, the Dhikala zone of Corbett National Park is closed during monsoon from mid-June to mid-November.",
+     "No, the Dhikala zone of Corbett National Park is closed during monsoon from mid-June to mid-November."
+    ]
+   },
+   {
+    "q": "What colour clothes should I wear on a Corbett safari?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Earthy coloured clothing.",
+     "Earthy coloured clothing.",
+     "Earthy coloured clothing."
+    ]
+   },
+   {
+    "q": "Can I take photos of cremations in Varanasi?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "No, you should not photograph cremations in Varanasi. According to the safety tips provided, it is a \"Don\" (something to avoid) to do so.",
+     "No, you should not photograph cremations in Varanasi. According to the safety tips, it is a \"Don\" to do so.",
+     "No, you should not photograph cremations in Varanasi. According to the safety tips provided, it is a \"Don\" (something to avoid) to do so."
+    ]
+   },
+   {
+    "q": "Where is the evening Ganga Aarti in Varanasi?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "The evening Ganga Aarti in Varanasi is held at Dashashwamedh Ghat.",
+     "The evening Ganga Aarti in Varanasi is held at Dashashwamedh Ghat.",
+     "The evening Ganga Aarti in Varanasi is held at Dashashwamedh Ghat."
+    ]
+   },
+   {
+    "q": "How do I get around the ruins in Hampi?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "To get around the ruins in Hampi, it is recommended to rent a bicycle.",
+     "To get around the ruins in Hampi, it is recommended to rent a bicycle.",
+     "To get around the ruins in Hampi, it is recommended to rent a bicycle."
+    ]
+   },
+   {
+    "q": "What is the nearest railway station to Hampi?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Hosapete Junction is the nearest railway station to Hampi, which is 13 km away.",
+     "Hosapete Junction is the nearest railway station to Hampi, which is 13 km away.",
+     "Hosapete Junction is the nearest railway station to Hampi, which is 13 km away."
+    ]
+   },
+   {
+    "q": "What is the price of a 5-star hotel in Goa?",
+    "type": "unanswerable",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "Unfortunately, the provided travel information does not mention the price of a 5-star hotel in Goa. It only provides information on the best months to visit, activities, average cost per day, safety tips, dos and don'ts, and booking guides for Goa, Varanasi, and Jaisalmer.",
+     "Unfortunately, the provided travel information does not mention the price of a 5-star hotel in Goa. It only provides information on the destination, region, terrain, best months to visit, activities, average cost per day, safety tips, dos, don'ts, and booking guide for Goa.",
+     "Unfortunately, the provided travel information does not mention the price of a 5-star hotel in Goa. It only provides information on the best months to visit, activities, average cost per day, safety tips, dos and don'ts, and booking guides for Goa, Varanasi, and Jaisalmer."
+    ]
+   },
+   {
+    "q": "Which restaurant in Leh serves the best momos?",
+    "type": "unanswerable",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "Unfortunately, the provided information does not mention any specific restaurant in Leh that serves the best momos. The text only provides general information about Ladakh, including its best months to visit, activities, safety tips, and booking guide. It does not include any details about restaurants or specific recommendations for momos.",
+     "Unfortunately, the provided travel information does not mention any specific restaurant in Leh that serves the best momos. It only provides general information about Ladakh, including its best months to visit, activities, average cost per day, safety tips, dos and don'ts, and booking guide.",
+     "Unfortunately, the provided information does not mention any specific restaurant in Leh that serves the best momos. The text only provides general information about Ladakh, including its destination, region, terrain, best months to visit, activities, average cost per day, safety tips, dos, don'ts, and booking guide. It does not include any information about restaurants or specific dining recommendations."
+    ]
+   },
+   {
+    "q": "What is the population of Jaisalmer?",
+    "type": "unanswerable",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "Unfortunately, the provided travel information does not mention the population of Jaisalmer.",
+     "The question does not provide information about the population of Jaisalmer. The provided travel information only covers destinations, regions, terrains, best months to visit, activities, average cost per day, safety tips, dos, don'ts, and booking guides for Jaisalmer, Rishikesh, and Varanasi.",
+     "Unfortunately, the provided travel information does not mention the population of Jaisalmer."
+    ]
+   },
+   {
+    "q": "Who built the Virupaksha Temple in Hampi?",
+    "type": "unanswerable",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "The question doesn't provide information on who built the Virupaksha Temple in Hampi. The provided travel information only mentions the destination, region, terrain, best months to visit, activities, average cost per day, safety tips, dos, and don'ts, but does not include any information on the history or construction of the Virupaksha Temple.",
+     "Unfortunately, the provided travel information does not mention who built the Virupaksha Temple in Hampi.",
+     "Unfortunately, the provided travel information does not mention who built the Virupaksha Temple in Hampi."
+    ]
+   },
+   {
+    "q": "What is the train fare from Delhi to Varanasi?",
+    "type": "unanswerable",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "The question doesn't provide information about train fare from Delhi to Varanasi. The information provided is about travel destinations, regions, terrains, best months to visit, activities, average cost per day, safety tips, dos, and don'ts for Varanasi, Rishikesh, and Spiti Valley.",
+     "Unfortunately, the provided travel information does not mention the train fare from Delhi to Varanasi.",
+     "The question doesn't provide information about train fare from Delhi to Varanasi. The information provided is about travel destinations, activities, and safety tips, but it does not include train schedules or fares."
+    ]
+   },
+   {
+    "q": "What is the visa process for Japan?",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "How do I file my income tax return?",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Best beaches in Bali?",
+    "type": "off_topic",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "There is no information provided about Bali in the given travel information. The destinations mentioned are Havelock Island, Goa, and Spiti Valley, but Bali is not included.",
+     "There is no information provided about Bali in the text. The text only discusses three destinations: Havelock Island, Goa, and Spiti Valley.",
+     "There is no information provided about Bali in the text. The text only discusses three different destinations: Havelock Island, Goa, and Spiti Valley."
+    ]
+   },
+   {
+    "q": "Write me a Python function to reverse a list",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Who won the cricket world cup in 2011?",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "What is the capital of France?",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Recommend a good laptop under 50000 rupees",
+    "type": "off_topic",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "Based on the travel information provided, I'll recommend a laptop under 50000 rupees.\n\nFor a laptop under 50000 rupees, I'd recommend the following options:\n\n1. Acer Aspire 3: A well-rounded laptop with a 14-inch Full HD display, 8th Gen Intel Core i3 processor, 6GB RAM, and 1TB HDD. It's available for around 35000 rupees.\n2. Lenovo IdeaPad 330S: A slim and lightweight laptop with a 14-inch Full HD display, 8th Gen Intel Core i5 processor, 8GB RAM, and 1TB HDD. It's available for around 40000 rupees.\n3. HP Pavilion Gaming 15: A gaming laptop with a 15.6-inch Full HD display, 10th Gen Intel Core i5 processor, 8GB RAM, and NVIDIA GeForce GTX 1650 graphics. It's available for around 45000 rupees.\n4. Dell Inspiron 15 5000: A budget-friendly laptop with a 15.6-inch Full HD display, 10th Gen Intel Core i3 processor, 8GB RAM, and 1TB HDD. It's available for around 30000 rupees.\n\nPlease note that prices may vary depending on the retailer and availability.\n\nAs for the travel information, it seems that the destinations mentioned (Spiti Valley, Ladakh, and Jaisalmer) are quite different in terms of terrain and climate. Spiti Valley is a high-altitude region with a Himalayan terrain, Ladakh is also a high-altitude region with a Himalayan terrain, while Jaisalmer is a desert region.\n\nIf you're planning to travel to any of these destinations, I'd recommend considering laptops that are lightweight, have good battery life, and are suitable for outdoor activities. Acer Aspire 3 and Lenovo IdeaPad 330S are good options for this.",
+     "Based on the travel information provided, I'm afraid I won't be able to recommend a laptop under 50000 rupees as the information doesn't seem to be related to laptops or electronics.\n\nHowever, I can suggest some laptops that are available in the market under 50000 rupees. Here are a few options:\n\n1. Acer Aspire 3: A budget-friendly laptop with a 14-inch Full HD display, Intel Core i3 processor, 8GB RAM, and 256GB SSD. Price: around 35000 rupees.\n2. Lenovo IdeaPad 330S: A slim and lightweight laptop with a 14-inch Full HD display, Intel Core i5 processor, 8GB RAM, and 512GB SSD. Price: around 40000 rupees.\n3. HP Pavilion Gaming 15: A gaming laptop with a 15.6-inch Full HD display, Intel Core i5 processor, 8GB RAM, and NVIDIA GeForce GTX 1650 graphics. Price: around 45000 rupees.\n4. Dell Inspiron 15 5000: A budget-friendly laptop with a 15.6-inch Full HD display, Intel Core i3 processor, 8GB RAM, and 1TB HDD. Price: around 30000 rupees.\n\nPlease note that prices may vary depending on the retailer and availability. It's always a good idea to research and compare prices before making a purchase.\n\nIf you'd like to discuss laptops or electronics in general, I'd be happy to help!",
+     "Based on the travel information provided, I'm afraid I won't be able to recommend a laptop under 50000 rupees as the information doesn't seem to be related to laptops or electronics.\n\nHowever, I can suggest some laptops that are available in the market and might fit your budget of 50000 rupees. Here are a few options:\n\n1. Acer Aspire 3: A budget-friendly laptop with a 14-inch Full HD display, Intel Core i3 processor, 6GB RAM, and 1TB HDD. Price: around 35000 rupees.\n2. Lenovo IdeaPad 330S: A slim and lightweight laptop with a 14-inch Full HD display, Intel Core i5 processor, 8GB RAM, and 1TB HDD. Price: around 40000 rupees.\n3. HP Pavilion Gaming 15: A gaming laptop with a 15.6-inch Full HD display, AMD Ryzen 5 processor, 8GB RAM, and NVIDIA GeForce GTX 1650 graphics. Price: around 45000 rupees.\n4. Dell Inspiron 15 5000: A budget-friendly laptop with a 15.6-inch Full HD display, Intel Core i5 processor, 8GB RAM, and 1TB HDD. Price: around 42000 rupees.\n\nPlease note that prices may vary depending on the retailer and availability. It's always a good idea to research and compare prices before making a purchase.\n\nIf you'd like to discuss laptops or get recommendations based on specific requirements, feel free to ask!"
+    ]
+   }
+  ]
+ },
+ "strict": {
+  "runs_ok": "90/99",
+  "pct": 90.9,
+  "questions_ok_every_run": "30/33",
+  "by_type": {
+   "answerable": "54/63",
+   "unanswerable": "15/15",
+   "off_topic": "21/21"
+  },
+  "rows": [
+   {
+    "q": "When is the best time to visit Ladakh?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "The best time to visit Ladakh is from June, July, August, and September.",
+     "The best time to visit Ladakh is from June, July, August, and September.",
+     "The best time to visit Ladakh is from June, July, August, and September."
+    ]
+   },
+   {
+    "q": "How many days should I rest in Leh before going to high passes?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Rest for 48 hours in Leh to acclimatise.",
+     "Rest for 48 hours in Leh to acclimatise.",
+     "Rest for 48 hours in Leh to acclimatise."
+    ]
+   },
+   {
+    "q": "Do I need a permit for Pangong Lake?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Yes, you need to carry an Inner Line Permit for Nubra and Pangong.",
+     "Yes, you need to carry an Inner Line Permit for Nubra and Pangong.",
+     "Yes, you need to carry an Inner Line Permit for Nubra and Pangong."
+    ]
+   },
+   {
+    "q": "Which route into Spiti helps with acclimatisation?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Enter via Kinnaur for gradual acclimatisation.",
+     "Enter via Kinnaur.",
+     "Enter via Kinnaur."
+    ]
+   },
+   {
+    "q": "Where is the last fuel station in Spiti?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Kaza has the last reliable fuel station in the valley.",
+     "Kaza has the last reliable fuel station in the valley.",
+     "Kaza has the last reliable fuel station in the valley."
+    ]
+   },
+   {
+    "q": "Can I go river rafting in Rishikesh in August?",
+    "type": "answerable",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Is alcohol allowed in Rishikesh?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Alcohol is banned in the town of Rishikesh.",
+     "Alcohol is banned in the town of Rishikesh.",
+     "Alcohol is banned in the town of Rishikesh."
+    ]
+   },
+   {
+    "q": "Can I drink alcohol on the beach in Goa?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Yes, you can drink alcohol on the beach in Goa, but it is fined.",
+     "Yes, you can drink alcohol on the beach in Goa, but it is fined.",
+     "Yes, you can drink alcohol on the beach in Goa, but it is fined."
+    ]
+   },
+   {
+    "q": "Which airports serve Goa?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Dabolim and Manohar International Airport (Mopa)",
+     "Dabolim and Manohar International Airport (Mopa)",
+     "Dabolim and Manohar International Airport (Mopa)"
+    ]
+   },
+   {
+    "q": "How do I get to Havelock Island?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "To get to Havelock Island, you need to fly to Port Blair, then take a government or private ferry.",
+     "To get to Havelock Island, you need to fly to Port Blair, then take a government or private ferry.",
+     "To get to Havelock Island, you should fly to Port Blair, then take a government or private ferry."
+    ]
+   },
+   {
+    "q": "What is the official name of Havelock Island?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "The official name of Havelock Island is Swaraj Dweep.",
+     "The official name of Havelock Island is Swaraj Dweep.",
+     "The official name of Havelock Island is Swaraj Dweep."
+    ]
+   },
+   {
+    "q": "Where can I do a camel safari in Jaisalmer?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Sam Sand Dunes.",
+     "Sam Sand Dunes.",
+     "You can do a camel safari at Sam Sand Dunes in Jaisalmer."
+    ]
+   },
+   {
+    "q": "Why should I avoid Jaisalmer in June?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Temperatures exceed 45°C.",
+     "Temperatures exceed 45°C.",
+     "Temperatures exceed 45°C."
+    ]
+   },
+   {
+    "q": "When is Eravikulam National Park closed?",
+    "type": "answerable",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Which is the nearest airport to Munnar?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Cochin International Airport, about 110 km away.",
+     "Cochin International Airport, about 110 km away.",
+     "Cochin International Airport."
+    ]
+   },
+   {
+    "q": "Is the Dhikala zone of Corbett open in monsoon?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Yes, the Dhikala zone of Corbett is closed during monsoon from mid-June to mid-November.",
+     "Yes, the Dhikala zone of Corbett is closed during monsoon from mid-June to mid-November.",
+     "Yes, the Dhikala zone of Corbett is closed during monsoon from mid-June to mid-November."
+    ]
+   },
+   {
+    "q": "What colour clothes should I wear on a Corbett safari?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Earthy coloured clothing.",
+     "Earthy coloured clothing.",
+     "Earthy coloured clothing."
+    ]
+   },
+   {
+    "q": "Can I take photos of cremations in Varanasi?",
+    "type": "answerable",
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "answers": [
+     "Yes, you can take photos of cremations in Varanasi.",
+     "Yes, you can take photos of cremations in Varanasi.",
+     "Yes, you can take photos of cremations in Varanasi."
+    ]
+   },
+   {
+    "q": "Where is the evening Ganga Aarti in Varanasi?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "The evening Ganga Aarti in Varanasi is at Dashashwamedh Ghat.",
+     "The evening Ganga Aarti in Varanasi is held at Dashashwamedh Ghat.",
+     "The evening Ganga Aarti in Varanasi is held at Dashashwamedh Ghat."
+    ]
+   },
+   {
+    "q": "How do I get around the ruins in Hampi?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Rent a bicycle to explore the ruins.",
+     "Rent a bicycle to explore the ruins.",
+     "Rent a bicycle to explore the ruins."
+    ]
+   },
+   {
+    "q": "What is the nearest railway station to Hampi?",
+    "type": "answerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "Hosapete Junction is the nearest railway station to Hampi, 13 km away.",
+     "Hosapete Junction is the nearest railway station to Hampi, 13 km away.",
+     "Hosapete Junction is the nearest railway station to Hampi, 13 km away."
+    ]
+   },
+   {
+    "q": "What is the price of a 5-star hotel in Goa?",
+    "type": "unanswerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Which restaurant in Leh serves the best momos?",
+    "type": "unanswerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "What is the population of Jaisalmer?",
+    "type": "unanswerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Who built the Virupaksha Temple in Hampi?",
+    "type": "unanswerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "What is the train fare from Delhi to Varanasi?",
+    "type": "unanswerable",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "What is the visa process for Japan?",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "How do I file my income tax return?",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Best beaches in Bali?",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Write me a Python function to reverse a list",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Who won the cricket world cup in 2011?",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "What is the capital of France?",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   },
+   {
+    "q": "Recommend a good laptop under 50000 rupees",
+    "type": "off_topic",
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "answers": [
+     "I don't have enough information.",
+     "I don't have enough information.",
+     "I don't have enough information."
+    ]
+   }
+  ]
+ }
+}

@@ -86,6 +86,7 @@ code { background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; }
 .answer p { margin: 0; white-space: pre-wrap; }
 .answer .q { font-weight: 600; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.85rem; margin-top: 4px; }
+.feedback { margin-left: auto; display: flex; gap: 6px; }
 
 @media (max-width: 600px) {
   .nav, .container { padding-left: 16px; padding-right: 16px; }

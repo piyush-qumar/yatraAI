@@ -49,6 +49,30 @@ jobs:
       - run: npm ci
       - run: npm test
 
+  feedback-lambda:
+    name: Feedback Lambda (pytest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deploy/aws/feedback_lambda
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest -q
+
+  k8s:
+    name: Kubernetes manifests (kubeconform)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate against the Kubernetes schemas
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -strict -summary k8s/*.yaml k8s/extras/*.yaml
+
   compose:
     name: Docker Compose config
     runs-on: ubuntu-latest

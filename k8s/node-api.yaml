@@ -1,0 +1,53 @@
+# Stateless, so it scales on its own: kubectl -n yatra scale deploy/node-api --replicas=5
+# Every replica re-sends all destinations to the index on start (an idempotent upsert).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-api
+  namespace: yatra
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: node-api}
+  template:
+    metadata:
+      labels: {app: node-api}
+    spec:
+      # node-api exits if MongoDB refuses the first connection; wait for it instead of crash-looping.
+      initContainers:
+        - name: wait-for-mongo
+          image: busybox:1.36
+          command: ["sh", "-c", "until nc -z mongo 27017; do echo waiting for mongo; sleep 2; done"]
+      containers:
+        - name: node-api
+          image: yatra-backend:local
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 9090
+          envFrom:
+            - configMapRef:
+                name: yatra-config
+          env:
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef: {name: mongo-credentials, key: MONGO_URI}
+          readinessProbe:
+            httpGet: {path: /api/health, port: 9090}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /api/health, port: 9090}
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests: {memory: 96Mi, cpu: 50m}
+            limits: {memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-api
+  namespace: yatra
+spec:
+  selector: {app: node-api}
+  ports:
+    - port: 9090

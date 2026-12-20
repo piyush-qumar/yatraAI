@@ -81,12 +81,25 @@ The model never invented an answer to a question the data can't answer. Of the 3
 - **1 is a wrong answer.** "Can I take photos of cremations in Varanasi?" got "Yes", although the data says *"Do not photograph cremations"*. A 3B model misreads the negation.
   - Possible fixes: a larger model, or a check that the answer is supported by a quoted sentence from the context.
 
+**Prompt A/B: plain vs strict** (`python -m eval.prompt_ab`, `llama3.2:3b`, each of the 33 questions asked 3 times per prompt; same retrieval and cutoff, only the prompt differs; full answers in `eval/results/prompt_ab.json`):
+
+| | Plain prompt | Strict prompt |
+|---|---|---|
+| Correct runs | 73 / 99 (74%) | **90 / 99 (91%)** |
+| Questions correct on every run | 24 / 33 | **30 / 33** |
+| Answerable: expected facts present | 58 / 63 | 54 / 63 |
+| Unanswerable: refused | 0 / 15 | **15 / 15** |
+| Off-topic: refused | 15 / 21 | **21 / 21** |
+
+The plain prompt ("use the following travel information to answer") answers everything, including what the data doesn't say. The strict prompt (`app/prompts/ask_prompt.py`: context only, no inference, an exact refusal phrase) turns all of those into refusals. The cost is a few over-refusals on answerable questions (58 → 54 of 63), which is the safe direction for a travel assistant.
+
 ## Design decisions
 
 | Decision | Why |
 |---|---|
 | **MongoDB is the source of truth; the vector index can be rebuilt** | The backend re-indexes every destination on startup (`upsert`, so it is idempotent), and `POST /api/ai/reindex` does it on demand. A lost or corrupted index is never data loss. |
-| **Two layers against hallucination** | A distance cutoff in the retriever (cheap, skips the LLM) and a strict prompt with an exact refusal phrase (catches what gets past the cutoff). Each was measured, not assumed. |
+| **Two layers against hallucination** | A distance cutoff in the retriever (cheap, skips the LLM) and a strict prompt with an exact refusal phrase (catches what gets past the cutoff). Each was measured, not assumed: the cutoff by the sweep above, the prompt by the A/B. |
+| **Kubernetes locally, AWS as a test** | `k8s/` runs the same images on Minikube (3 API replicas, 1 AI service, probes, volumes). `deploy/aws/` holds the AWS test deployment (EC2, S3 backups, API Gateway + Lambda feedback), since torn down. |
 | **Local LLM via Ollama** | No API cost, and no user data leaves the machine. The model can be changed with `OLLAMA_MODEL`. |
 | **Separate Python AI service** | The ML ecosystem (sentence-transformers, LangChain, Chroma) lives in Python, and the AI service can scale and be deployed separately from the CRUD API. |
 | **The browser talks only to the backend** | One public API surface, validation in one place, and the AI service can stay on a private network. |
@@ -134,11 +147,16 @@ npm run seed
 cd frontend && npm install && npm run dev    # http://localhost:5173
 ```
 
+### Option C: Kubernetes (Minikube)
+
+See [`k8s/README.md`](k8s/README.md). The AWS test deployment is described in [`deploy/aws/README.md`](deploy/aws/README.md).
+
 ### Tests
 
 ```bash
 cd ai-service && pytest -q    # API, retrieval cutoff, refusals; fake LLM, no Ollama needed
 cd backend && npm test        # index text builder, validation, seed data
+cd deploy/aws/feedback_lambda && pytest -q   # the feedback Lambda; no AWS needed
 ```
 
 ## API
@@ -154,4 +172,4 @@ cd backend && npm test        # index text builder, validation, seed data
 
 ## Stack
 
-Node.js · Express · MongoDB (Mongoose) · Joi · Python · FastAPI · LangChain · Ollama · sentence-transformers · ChromaDB · React 19 · Vite · Docker · pytest · node:test
+Node.js · Express · MongoDB (Mongoose) · Joi · Python · FastAPI · LangChain · Ollama · sentence-transformers · ChromaDB · React 19 · Vite · Docker · Kubernetes · AWS (EC2, S3, Lambda, API Gateway, DynamoDB) · pytest · node:test

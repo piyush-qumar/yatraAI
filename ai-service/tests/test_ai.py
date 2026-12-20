@@ -98,3 +98,12 @@ def test_empty_summary_is_an_error(client, monkeypatch):
     monkeypatch.setattr(ai_router, "summary_chain", EmptyChain())
     res = client.post("/api/generate-summary", json={"name": "Goa", "region": "Goa", "terrain": "COASTAL"})
     assert res.status_code == 502
+
+
+def test_ask_prompt_is_strict_and_refusal_detection_matches_it():
+    from app.prompts.ask_prompt import REFUSAL, build_ask_prompt, is_refusal
+
+    prompt = build_ask_prompt("Destination: Goa", "Which airports serve Goa?")
+    assert "ONLY using the provided context" in prompt and REFUSAL in prompt
+    assert prompt.rstrip().endswith("Which airports serve Goa?")
+    assert is_refusal(REFUSAL) and is_refusal("") and not is_refusal("Dabolim and Mopa.")
